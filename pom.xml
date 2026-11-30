@@ -19,6 +19,12 @@
 
     <packaging>pom</packaging>
 
+    <modules>
+        <module>common-api</module>
+        <module>customer-command-service</module>
+        <module>customer-query-service</module>
+    </modules>
+
     <properties>
         <java.version>17</java.version>
         <spring-cloud.version>2025.0.0</spring-cloud.version>
