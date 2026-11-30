@@ -23,6 +23,8 @@
         <module>common-api</module>
         <module>customer-command-service</module>
         <module>customer-query-service</module>
+        <module>inventory-command-service</module>
+        <module>inventory-query-service</module>
     </modules>
 
     <properties>
