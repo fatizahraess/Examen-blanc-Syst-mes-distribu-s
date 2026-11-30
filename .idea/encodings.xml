@@ -6,6 +6,8 @@
     <file url="file://$PROJECT_DIR$/customer-query-service/src/main/java" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/inventory-command-service/src/main/java" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/inventory-query-service/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/order-command-service/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/order-query-service/src/main/java" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/src/main/java" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/src/main/resources" charset="UTF-8" />
   </component>
