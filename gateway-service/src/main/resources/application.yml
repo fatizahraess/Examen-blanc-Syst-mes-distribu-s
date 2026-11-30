@@ -1,0 +1,49 @@
+server:
+  port: 8888
+
+spring:
+  application:
+    name: gateway-service
+
+  config:
+    import: optional:configserver:http://localhost:9999
+
+  cloud:
+    gateway:
+      server:
+        webflux:
+          routes:
+            - id: customer-command
+              uri: lb://customer-command-service
+              predicates:
+                - Path=/commands/customers/**
+
+            - id: customer-query
+              uri: lb://customer-query-service
+              predicates:
+                - Path=/queries/customers/**
+
+            - id: inventory-command
+              uri: lb://inventory-command-service
+              predicates:
+                - Path=/commands/products/**,/commands/categories/**
+
+            - id: inventory-query
+              uri: lb://inventory-query-service
+              predicates:
+                - Path=/queries/products/**,/queries/categories/**
+
+            - id: order-command
+              uri: lb://order-command-service
+              predicates:
+                - Path=/commands/orders/**
+
+            - id: order-query
+              uri: lb://order-query-service
+              predicates:
+                - Path=/queries/orders/**
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/

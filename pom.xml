@@ -27,6 +27,9 @@
         <module>inventory-query-service</module>
         <module>order-command-service</module>
         <module>order-query-service</module>
+        <module>discovery-service</module>
+        <module>gateway-service</module>
+        <module>config-service</module>
     </modules>
 
     <properties>
