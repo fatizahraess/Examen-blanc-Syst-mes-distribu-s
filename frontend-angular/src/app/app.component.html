@@ -1,0 +1,21 @@
+<nav class="navbar navbar-dark bg-dark px-4">
+  <span class="navbar-brand">Order Management</span>
+
+  <div class="d-flex gap-3">
+    <a routerLink="/customers" routerLinkActive="active"
+       class="nav-item">Clients</a>
+
+    <a routerLink="/categories" routerLinkActive="active"
+       class="nav-item">Catégories</a>
+
+    <a routerLink="/products" routerLinkActive="active"
+       class="nav-item">Produits</a>
+
+    <a routerLink="/orders" routerLinkActive="active"
+       class="nav-item">Commandes</a>
+  </div>
+</nav>
+
+<main class="container py-4">
+  <router-outlet></router-outlet>
+</main>

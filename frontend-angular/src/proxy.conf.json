@@ -1,0 +1,10 @@
+{
+  "/commands/**": {
+    "target": "http://localhost:8888",
+    "secure": false
+  },
+  "/queries/**": {
+    "target": "http://localhost:8888",
+    "secure": false
+  }
+}

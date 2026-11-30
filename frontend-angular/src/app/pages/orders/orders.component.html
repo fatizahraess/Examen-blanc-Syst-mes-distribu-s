@@ -1,0 +1,106 @@
+<h2>Gestion des commandes</h2>
+
+<form class="card p-3 mb-4" (ngSubmit)="save()">
+
+  <select class="form-select mb-2" name="customerId"
+          [(ngModel)]="form.customerId" required>
+    <option value="">Choisir un client</option>
+    <option *ngFor="let c of customers" [value]="c.id">
+      {{ c.name }}
+    </option>
+  </select>
+
+  <label>Date de livraison</label>
+  <input class="form-control mb-2" type="date"
+         name="deliveryDate" [(ngModel)]="form.deliveryDate"
+         required>
+
+  <input class="form-control mb-3"
+         placeholder="Adresse de livraison"
+         name="deliveryAddress"
+         [(ngModel)]="form.deliveryAddress" required>
+
+  <h5>Lignes de commande</h5>
+
+  <div *ngFor="let item of form.items; let i = index"
+       class="border rounded p-3 mb-2">
+
+    <select class="form-select mb-2"
+            [name]="'product' + i"
+            [(ngModel)]="item.productId"
+            (ngModelChange)="selectProduct(item)" required>
+
+      <option value="">Choisir un produit</option>
+      <option *ngFor="let p of products" [value]="p.id">
+        {{ p.name }}
+      </option>
+    </select>
+
+    <label>Quantité</label>
+    <input class="form-control mb-2" type="number"
+           [name]="'quantity' + i" min="1"
+           [(ngModel)]="item.quantity" required>
+
+    <label>Prix unitaire</label>
+    <input class="form-control mb-2" type="number"
+           [name]="'price' + i"
+           [(ngModel)]="item.unitPrice" readonly>
+
+    <label>Remise (%)</label>
+    <input class="form-control mb-2" type="number"
+           [name]="'discount' + i" min="0" max="100"
+           [(ngModel)]="item.discount" required>
+
+    <button type="button" class="btn btn-outline-danger btn-sm"
+            (click)="removeItem(i)">
+      Supprimer la ligne
+    </button>
+  </div>
+
+  <button type="button" class="btn btn-secondary mb-3"
+          (click)="addItem()">Ajouter une ligne</button>
+
+  <h5>Total : {{ total | number:'1.2-2' }} DH</h5>
+
+  <button class="btn btn-primary"
+          [disabled]="form.items.length === 0">
+    Créer la commande
+  </button>
+</form>
+
+<button class="btn btn-outline-secondary mb-3" (click)="load()">
+  Actualiser
+</button>
+
+<table class="table table-striped">
+  <thead>
+  <tr>
+    <th>Client</th>
+    <th>Date</th>
+    <th>Livraison</th>
+    <th>Total</th>
+    <th>Statut</th>
+  </tr>
+  </thead>
+
+  <tbody>
+  <tr *ngFor="let o of orders">
+    <td>{{ customerName(o.customerId) }}</td>
+    <td>{{ o.orderDate }}</td>
+    <td>{{ o.deliveryDate }}</td>
+    <td>{{ o.total | number:'1.2-2' }} DH</td>
+
+    <td>
+      <select class="form-select"
+              [ngModel]="o.status"
+              [disabled]="o.status === 'LIVREE' ||
+                            o.status === 'ABANDONNEE'"
+              (ngModelChange)="updateStatus(o.id, $event)">
+        <option *ngFor="let s of statuses" [value]="s">
+          {{ s }}
+        </option>
+      </select>
+    </td>
+  </tr>
+  </tbody>
+</table>

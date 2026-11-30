@@ -1,0 +1,39 @@
+<h2>Gestion des catégories</h2>
+
+<form class="card p-3 mb-4" (ngSubmit)="save()">
+  <input class="form-control mb-2" placeholder="Nom"
+         name="name" [(ngModel)]="form.name" required>
+
+  <textarea class="form-control mb-2" placeholder="Description"
+            name="description"
+            [(ngModel)]="form.description"></textarea>
+
+  <button class="btn btn-primary">
+    {{ selectedId ? 'Modifier' : 'Ajouter' }}
+  </button>
+</form>
+
+<button class="btn btn-outline-secondary mb-3" (click)="load()">
+  Actualiser
+</button>
+
+<table class="table table-striped">
+  <thead>
+  <tr>
+    <th>Nom</th>
+    <th>Description</th>
+    <th>Actions</th>
+  </tr>
+  </thead>
+
+  <tbody>
+  <tr *ngFor="let c of categories">
+    <td>{{ c.name }}</td>
+    <td>{{ c.description }}</td>
+    <td>
+      <button class="btn btn-warning btn-sm"
+              (click)="edit(c)">Modifier</button>
+    </td>
+  </tr>
+  </tbody>
+</table>

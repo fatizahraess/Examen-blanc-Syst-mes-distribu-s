@@ -1,0 +1,49 @@
+<h2>Gestion des clients</h2>
+
+<form class="card p-3 mb-4" (ngSubmit)="save()">
+  <input class="form-control mb-2" placeholder="Nom"
+         name="name" [(ngModel)]="form.name" required>
+
+  <input class="form-control mb-2" placeholder="Adresse"
+         name="address" [(ngModel)]="form.address">
+
+  <input class="form-control mb-2" placeholder="Email"
+         type="email" name="email" [(ngModel)]="form.email">
+
+  <input class="form-control mb-2" placeholder="Téléphone"
+         name="phone" [(ngModel)]="form.phone">
+
+  <button class="btn btn-primary">
+    {{ selectedId ? 'Modifier' : 'Ajouter' }}
+  </button>
+</form>
+
+<button class="btn btn-outline-secondary mb-3" (click)="load()">
+  Actualiser
+</button>
+
+<table class="table table-striped">
+  <thead>
+  <tr>
+    <th>Nom</th>
+    <th>Adresse</th>
+    <th>Email</th>
+    <th>Téléphone</th>
+    <th>Actions</th>
+  </tr>
+  </thead>
+  <tbody>
+  <tr *ngFor="let c of customers">
+    <td>{{ c.name }}</td>
+    <td>{{ c.address }}</td>
+    <td>{{ c.email }}</td>
+    <td>{{ c.phone }}</td>
+    <td>
+      <button class="btn btn-warning btn-sm me-2"
+              (click)="edit(c)">Modifier</button>
+      <button class="btn btn-danger btn-sm"
+              (click)="remove(c.id)">Supprimer</button>
+    </td>
+  </tr>
+  </tbody>
+</table>
